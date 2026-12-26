@@ -10,7 +10,7 @@ environment:
     note: Time zone for the scheduler, such as Europe/Berlin.
 category: files
 name: Prism
-version: "1.4.4"
+version: "1.4.4-patch.1"
 tagline: Download manager with many connections per file
 description: >-
   Prism downloads files over many connections at once, straight to your Umbrel, and goes on where it

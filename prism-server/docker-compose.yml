@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   server:
-    image: ghcr.io/farzanshibu/prism-server:1.4.4@sha256:64015b4e90c77b107af5155a494db29d2c5c4f4c2dcaf0b11a9d2446fd421789
+    image: ghcr.io/farzanshibu/prism-server:1.4.4@sha256:2396e012ac5bf41c119a5d344072712fbde9491322afb06ab96bbdab38429599
     restart: on-failure
     # Running downloads are saved first.
     stop_grace_period: 30s
