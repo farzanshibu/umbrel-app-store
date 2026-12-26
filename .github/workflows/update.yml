@@ -1,0 +1,33 @@
+name: Update Prism
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # GitHub switches schedules off after 60 days without a commit; this starts the count anew.
+      - run: gh workflow enable update.yml -R "$GITHUB_REPOSITORY"
+      - run: ./update.sh
+      - name: Commit
+        run: |
+          git diff --quiet && exit 0
+          version=$(sed -nE 's/^version: "(.*)"/\1/p' prism-server/umbrel-app.yml)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Prism $version"
+          git push

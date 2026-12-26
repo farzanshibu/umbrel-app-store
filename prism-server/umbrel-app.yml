@@ -1,0 +1,53 @@
+manifestVersion: 1
+id: prism-server
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - server
+    default: UTC
+    note: Time zone for the scheduler, such as Europe/Berlin.
+category: files
+name: Prism
+version: "1.4.4"
+tagline: Download manager with many connections per file
+description: >-
+  Prism downloads files over many connections at once, straight to your Umbrel, and goes on where it
+  stopped after a restart. This is the interface of the desktop app, in your browser.
+
+
+  - Queues, a scheduler and speed limits
+
+  - Videos from websites, and torrents
+
+  - Categories, and folders of their own for them
+
+  - A finished file opens on the computer you are at
+
+
+  Files arrive in Downloads › prism. You can choose another folder in the app's settings in umbrelOS.
+
+
+  This comes from a fork of Prism, not from Prism's own developers.
+releaseNotes: >-
+  What is new: https://github.com/farzanshibu/prism-download-manager/releases/tag/v1.4.4
+developer: FortoGraphy and contributors
+website: https://github.com/farzanshibu/prism-download-manager
+dependencies: []
+repo: https://github.com/farzanshibu/prism-download-manager
+support: https://github.com/farzanshibu/prism-download-manager/blob/main/docs/DOCKER.md
+port: 7746
+icon: https://raw.githubusercontent.com/farzanshibu/umbrel-app-store/main/images/icon.png
+gallery:
+  - https://raw.githubusercontent.com/farzanshibu/umbrel-app-store/main/images/1.png
+  - https://raw.githubusercontent.com/farzanshibu/umbrel-app-store/main/images/2.png
+  - https://raw.githubusercontent.com/farzanshibu/umbrel-app-store/main/images/3.png
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
+permissions:
+  - STORAGE_DOWNLOADS
+submitter: farzanshibu
+submission: https://github.com/farzanshibu/umbrel-app-store
